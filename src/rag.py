@@ -76,7 +76,7 @@ def answer_question(client: OpenAI, index, chunks: list[Chunk], question: str, t
     faiss.normalize_L2(query_vector)
 
     count = min(top_k, len(chunks))
-    scores, indices = index.search(query_vector, count)
+    _, indices = index.search(query_vector, count)
     selected = [chunks[int(i)] for i in indices[0] if i >= 0]
     context = "\n\n".join(
         f"[Source: {item.source}]\n{item.text}" for item in selected
