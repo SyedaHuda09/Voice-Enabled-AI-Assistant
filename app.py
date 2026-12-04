@@ -1,4 +1,5 @@
 """Streamlit UI for the Voice-Enabled AI Assistant."""
+import hashlib
 import os
 
 import streamlit as st
@@ -45,7 +46,7 @@ if "messages" not in st.session_state:
     st.session_state.messages = []
 
 if uploads:
-    signature = tuple((item.name, item.size) for item in uploads)
+    signature = tuple((item.name, hashlib.sha256(item.getvalue()).hexdigest()) for item in uploads)
     if signature != st.session_state.index_signature:
         with st.spinner("Reading documents and building the search index..."):
             try:
